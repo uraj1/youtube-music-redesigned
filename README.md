@@ -1,12 +1,28 @@
 # Youtube Music : Redesigned
 
-An unofficial Chrome extension that gives [YouTube Music](https://music.youtube.com/) a cover carousel, a compact queue, and a full-screen player with lyrics and a music visualizer. It works in a Chrome tab and in the YouTube Music desktop app installed through Chrome.
+An unofficial Chrome extension for [YouTube Music](https://music.youtube.com/) with a cover carousel, a compact queue, and a full-screen player with lyrics and a live visualizer.
 
-**Windows and macOS · Google Chrome · No extra software required**
+**[Download ZIP](https://github.com/uraj1/youtube-music-redesigned/archive/refs/heads/main.zip)** &emsp; [Installation guide](#install-from-github) &emsp; [Troubleshooting](#troubleshooting) &emsp; [Report an issue](https://github.com/uraj1/youtube-music-redesigned/issues)
+
+[![Now playing in Chrome with Gehra Hua album art, a live visualizer, playback controls, Lyrics and Up next](design/screenshots/player.jpg)](design/screenshots/player.jpg)
+
+## Inside the app
+
+Captured on YouTube Music in Chrome. Select any screenshot to open it at full size.
+
+| Home | Explore |
+| :--- | :--- |
+| [![Home with the Focus filter selected, Deep Chill in the carousel and Flow state playlists below](design/screenshots/home.jpg)](design/screenshots/home.jpg) | [![New releases, charts and genres above trending songs and mood collections](design/screenshots/explore.jpg)](design/screenshots/explore.jpg) |
+| **Search** | **Charts** |
+| [![Search suggestions for Coldplay with artist and song matches](design/screenshots/search.jpg)](design/screenshots/search.jpg) | [![India’s daily and weekly video charts and language collections](design/screenshots/charts.jpg)](design/screenshots/charts.jpg) |
+| **Library (signed out)** | **Mini player** |
+| [![Library sign-in screen with the player docked along the bottom](design/screenshots/library.jpg)](design/screenshots/library.jpg) | [![Now playing panel with album art, playback controls and upcoming tracks alongside Home](design/screenshots/mini-player.jpg)](design/screenshots/mini-player.jpg) |
+| **Up next** | **Lyrics** |
+| [![The queue open beside the current track in the expanded player](design/screenshots/queue.jpg)](design/screenshots/queue.jpg) | [![Hindi lyrics for Gehra Hua beside the track title in the expanded player](design/screenshots/lyrics.jpg)](design/screenshots/lyrics.jpg) |
 
 ## Install from GitHub
 
-This project is shared through GitHub. You install it manually in Chrome as an **unpacked extension**. Only load code from a repository you trust.
+Use Google Chrome on **Windows or macOS**. The extension works in a browser tab and in the desktop app installed through Chrome. The ZIP includes everything you need. Only load extensions from sources you trust.
 
 1. **[Download the ZIP](https://github.com/uraj1/youtube-music-redesigned/archive/refs/heads/main.zip)** or open the green **Code** menu and choose **Download ZIP**.
 2. **Extract the download.** On Windows, right-click the ZIP and choose **Extract All**. On macOS, double-click the ZIP in Finder.
@@ -15,7 +31,22 @@ This project is shared through GitHub. You install it manually in Chrome as an *
 5. **Load the folder.** Turn on **Developer mode** in the top right. Click **Load unpacked** and select the folder you kept in step 3. You should see **Youtube Music : Redesigned** in the list.
 6. **Open [YouTube Music](https://music.youtube.com/)** or refresh an existing tab. If you use the installed desktop app, close it and reopen it in the same Chrome profile.
 
-> **Which folder do I select?** Open it and look for `manifest.json`, `theme.js`, `theme.css`, and `toggle.js` together. If you see `README.md` and `src`, open the `extension` folder inside. Chrome needs the extracted folder, so selecting the ZIP itself won’t work.
+> **Which folder do I select?** Choose the folder containing `manifest.json`, `theme.js`, `theme.css`, and `toggle.js`. If you see `README.md` and `src`, open the `extension` folder inside.
+
+## Playback and browsing
+
+<details>
+<summary>Cover carousel, Library, queue, lyrics, and keyboard controls</summary>
+
+- Home uses artwork from the current feed. Select a side cover to center it. Select the center cover to open the original item. Use arrows or swipe to browse and switch to the grid for a wider selection. The list icon restores the original shelf and its context menus. Feeds with fewer than five suitable covers keep their original layout.
+- Explore uses the site's category and mood buttons. The chart, additional genres, podcasts and release shelves stay on the page. When a label cannot be matched, the native controls remain available.
+- Library shows the available filters and recently played items, with the original collection when history is unavailable. **View all** returns to the full native collection. Sign in through YouTube Music to see saved music. When a track is playing on a wide desktop, Library can open the queue panel automatically.
+- During audio playback use **Show now playing panel** for the compact queue. Its down arrow returns to the dock. **Expand player**, the cover and the fullscreen control open the same immersive view. Leaving fullscreen stays in that view. Close it with the down arrow or Escape. Ads and video stay in the native player.
+- In the expanded player, a ribbon behind the artwork follows the track’s bass, midrange and treble. The extension analyzes a copy of the song in memory and never saves or transmits audio. No microphone or tab permission is needed. The ribbon fades when paused or muted, and stays off with reduced motion or when Chrome restricts access to the track.
+- During playback the center button fades after one second of inactivity. The other immersive controls fade after five seconds. Move the pointer, touch the screen or press a key to reveal them. Queue and Lyrics stay visible until dismissed. **Native lyrics**, **Edit queue**, Related, voting and menus hand control back to YouTube Music. Available actions, artwork resolution and timed lyrics depend on the track and account.
+- Scroll rails with a trackpad, touch, mouse drag, Shift + wheel or arrow keys on focused items. Search, account, playlist management and sign-in use the original site.
+
+</details>
 
 ## Switch views, update, or remove
 
@@ -43,33 +74,10 @@ The extension runs only on `https://music.youtube.com/*`. It uses YouTube Music�
 
 [Report a bug or suggest a feature](https://github.com/uraj1/youtube-music-redesigned/issues). Include your Chrome version, operating system, whether you used a tab or the installed app, and steps to reproduce. Remove personal details from screenshots.
 
+<details>
+<summary>Build, test, and submit changes</summary>
+
 To contribute code, fork this repository, create a branch and follow the build instructions below. Run `npm test`, include the rebuilt `extension/theme.js` for React changes, and [open a pull request](https://github.com/uraj1/youtube-music-redesigned/compare) against `main`. Describe what changed and which checks you ran. Include before and after screenshots for visual changes.
-
-## License
-
-Original project code is available under the [MIT License](LICENSE). The [carousel adaptation](src/Carousel.jsx) and its bundled copy retain the [React Bits MIT + Commons Clause terms](extension/REACT-BITS-LICENSE.md). Those terms allow use within this application and restrict separate redistribution of the component. Other dependencies retain their [own licenses](extension/NOTICES.txt).
-
-## Explore the redesign
-
-[Explore](design/Explore.png) · [Library overview](design/Library.png) · [Search](design/Search.png)
-
-These are design references. The live layout depends on your account, language, region, and available artwork.
-
-<details>
-<summary>Playback and browsing controls</summary>
-
-- Home uses artwork from the current feed. Select a side cover to center it. Select the center cover to open the original item. Use arrows or swipe to browse and switch to the grid for a wider selection. The list icon restores the original shelf and its context menus. Feeds with fewer than five suitable covers keep their original layout.
-- Explore uses the site's category and mood buttons. The chart, additional genres, podcasts and release shelves stay on the page. When a label cannot be matched, the native controls remain available.
-- Library shows the available filters and recently played items, with the original collection when history is unavailable. **View all** returns to the full native collection. Sign in through YouTube Music to see saved music. When a track is playing on a wide desktop, Library can open the queue panel automatically.
-- During audio playback use **Show now playing panel** for the compact queue. Its down arrow returns to the dock. **Expand player**, the cover and the fullscreen control open the same immersive view. Leaving fullscreen stays in that view. Close it with the down arrow or Escape. Ads and video stay in the native player.
-- In the expanded player, a ribbon behind the artwork follows the track’s bass, midrange and treble. The extension analyzes a copy of the song in memory and never saves or transmits audio. No microphone or tab permission is needed. The ribbon fades when paused or muted, and stays off with reduced motion or when Chrome restricts access to the track.
-- During playback the center button fades after one second of inactivity. The other immersive controls fade after five seconds. Move the pointer, touch the screen or press a key to reveal them. Queue and Lyrics stay visible until dismissed. **Native lyrics**, **Edit queue**, Related, voting and menus hand control back to YouTube Music. Available actions, artwork resolution and timed lyrics depend on the track and account.
-- Scroll rails with a trackpad, touch, mouse drag, Shift + wheel or arrow keys on focused items. Search, account, playlist management and sign-in use the original site.
-
-</details>
-
-<details>
-<summary>For developers and maintainers</summary>
 
 The repository includes the ready-to-load extension. To change the React source, use Node.js 22 with npm and run these commands from the repository root.
 
@@ -86,6 +94,10 @@ Run `npm run test:routes` for the live route screenshots and `npm run test:profi
 
 Rebuild after source changes and include the updated `extension/theme.js` in Git so **Code → Download ZIP** stays ready to use. On Windows, `npm run pack:win` also creates a standalone `youtube-music-redesigned.zip`. For that archive, load the extracted folder directly because `manifest.json` is at its root.
 
-The cover carousel adapts [React Bits Carousel](https://github.com/DavidHDev/react-bits/tree/main/src/content/Components/Carousel) for the YouTube Music feed. Its license is included in extension/REACT-BITS-LICENSE.md. Additional dependency notices are in extension/NOTICES.txt.
+For visual changes, compare the affected screens with the [live screenshots](#inside-the-app). Update the gallery using a signed-out Chrome profile to keep personal details out of the repository.
 
 </details>
+
+## License
+
+Original project code is available under the [MIT License](LICENSE). The [carousel adaptation](src/Carousel.jsx) of [React Bits Carousel](https://github.com/DavidHDev/react-bits/tree/main/src/content/Components/Carousel) and its bundled copy retain the [React Bits MIT + Commons Clause terms](extension/REACT-BITS-LICENSE.md). Those terms allow use within this application and restrict separate redistribution of the component. Other dependencies retain their [own licenses](extension/NOTICES.txt).

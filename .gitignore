@@ -2,6 +2,10 @@ node_modules/
 extension/theme.js.*
 *.zip
 test-results/
+# Original design mockups stay local. The README uses design/screenshots/.
+/design/Explore.png
+/design/Library.png
+/design/Search.png
 .DS_Store
 Thumbs.db
 *.log
