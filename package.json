@@ -1,0 +1,22 @@
+{
+  "dependencies": {
+    "lucide-react": "1.91.0",
+    "motion": "12.43.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "playwright-core": "1.66.0"
+  },
+  "name": "youtube-music-redesigned",
+  "version": "0.2.0",
+  "scripts": {
+    "build": "esbuild src/main.jsx --bundle --jsx=automatic --minify --legal-comments=eof --outfile=extension/theme.js",
+    "test": "npm run build && node test/fixture.mjs && node test/chrome.mjs",
+    "test:routes": "node test/routes.mjs",
+    "test:profile": "node test/profile.mjs",
+    "pack:win": "npm run build && tar.exe -a -cf youtube-music-redesigned.zip -C extension manifest.json theme.js theme.css toggle.js explore.png NOTICES.txt REACT-BITS-LICENSE.md"
+  },
+  "private": true
+}

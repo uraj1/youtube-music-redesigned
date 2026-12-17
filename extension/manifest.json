@@ -1,0 +1,35 @@
+{
+  "manifest_version": 3,
+  "name": "Youtube Music : Redesigned",
+  "description": "Browse live mixes, dock your queue, and open a cinematic player on YouTube Music.",
+  "version": "0.2.0",
+  "web_accessible_resources": [
+    {
+      "resources": ["explore.png"],
+      "matches": ["https://music.youtube.com/*"]
+    }
+  ],
+  "permissions": [
+    "storage"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://music.youtube.com/*"
+      ],
+      "css": [
+        "theme.css"
+      ],
+      "js": [
+        "theme.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_title": "Toggle Youtube Music : Redesigned"
+  },
+  "background": {
+    "service_worker": "toggle.js"
+  }
+}
